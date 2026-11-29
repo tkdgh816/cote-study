@@ -5,6 +5,17 @@ import java.util.Arrays;
 public final class ArrayPreview {
     private ArrayPreview() {}
 
+    public static String preview(Object[] values) {
+        if (values.length <= 8) {
+            return Arrays.deepToString(values);
+        }
+        Object[] sample = new Object[9];
+        System.arraycopy(values, 0, sample, 0, 4);
+        sample[4] = "...";
+        System.arraycopy(values, values.length - 4, sample, 5, 4);
+        return Arrays.deepToString(sample) + " (길이 " + values.length + ")";
+    }
+
     public static String preview(int[] values) {
         if (values.length <= 8) {
             return Arrays.toString(values);
